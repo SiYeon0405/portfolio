@@ -210,7 +210,11 @@ body{line-height:1.72}
 <h3>선택 영역 분석과 원본 확인</h3>
 <ol class="project-flow" aria-label="Paper Figure Reader 분석 흐름"><li>PDF에서 영역 선택</li><li>PyMuPDF로 이미지 렌더링</li><li>로컬 Qwen3-VL로 영역 분석</li><li>해설 카드와 PDF 위치 연결</li></ol>
 <p>FastAPI에서 사용자가 지정한 PDF 영역을 받아 이미지로 변환한 뒤, LM Studio에서 실행 중인 Qwen3-VL에 전달합니다. 비교 그림은 패널별로 설명을 생성하고, 해설 카드의 패널 이름을 누르면 PDF에서 해당 위치를 강조합니다.</p>
-<h3>Figure 5 시연</h3><p>왼쪽 기본 블록의 <strong>3×3 → 3×3</strong> 경로와 오른쪽 병목 블록의 <strong>1×1 → 3×3 → 1×1</strong> 경로를 비교하고, 각 블록의 shortcut이 합산되는 위치를 원본에서 확인할 수 있습니다.</p>
+<h3>로컬 비전 모델 비교</h3>
+<p>LM Studio에서 <strong>Qwen3-VL-2B-Instruct</strong>와 <strong>Qwen3-VL-4B-Instruct</strong>를 실행해 ResNet 논문의 Figure 2를 비교했습니다. 4B의 해설이 2B보다 개선됐지만, 블록 내부의 ReLU와 합산 <code>F(x)+x</code> 이후의 최종 ReLU 순서를 혼동하는 사례가 남았습니다. 실행 예시는 4B 모델로 정리했습니다.</p>
+<h3>해설 오류를 줄이기 위해 바꾼 점</h3>
+<ul><li>구조도 응답을 JSON 스키마로 받아 경로별 연산, 합산 지점, 합산 후 연산을 구분했습니다. 원본에서 관계를 확인하기 어려운 부분에는 <strong>확인 필요</strong>를 표시했습니다.</li><li>비교 그림은 패널별로 이미지를 잘라 전달하고, 패널당 카드 한 장을 생성하도록 프롬프트와 응답 형식을 수정했습니다. 패널 설명과 원본에서 확인할 위치를 연결했습니다.</li></ul>
+<h3>Figure 5 시연 결과</h3><p>왼쪽 기본 블록의 <strong>3×3 → 3×3</strong> 경로와 오른쪽 병목 블록의 <strong>1×1 → 3×3 → 1×1</strong> 경로를 구분한 출력을 확인했습니다. 해설 카드에서 패널 이름을 누르면 PDF에서 대응하는 위치가 강조됩니다.</p>
 <a class="button" href="https://github.com/SiYeon0405/paper-figure-reader">Paper Figure Reader GitHub ↗</a> <a class="button" href="https://github.com/SiYeon0405/paper-figure-reader#figure-5-시연">Figure 5 시연 방법 ↗</a></div></details>
 
 <details class="card" data-category="featured dev" id="odm"><summary><span class="type">개인 프로젝트 · 풀스택 개발</span><span class="title">ODM | 온라인 독서 모임</span><span class="desc">도서 탐색부터 모임 모집·참여와 독서 기록까지, 서비스 기획과 DB·서버·화면을 직접 개발했습니다.</span><span class="metric">React · TypeScript · REST API · AI API</span><span class="toggle" aria-hidden="true"><span class="expand-label">상세 보기</span><span class="collapse-label">접기</span></span></summary>
