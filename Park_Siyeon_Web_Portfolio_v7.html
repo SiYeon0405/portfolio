@@ -544,6 +544,15 @@ body{line-height:1.7;letter-spacing:normal}
 <h3>검색 결과 검증</h3><p>로컬 환경에서 합성 문서 7개와 질문 15개를 사용했습니다. 집계 대상 14개 질문에서 상위 5개 결과에 정답 근거가 하나 이상 포함되면 성공으로 세었고, 14개 모두 조건을 충족했습니다.</p>
 <p>검색 지연은 <strong class="project-emphasis project-evidence-number">중앙값 247.9ms, p95 677.9ms</strong>였습니다. 생성 답변의 출처 표시는 별도 호출로 확인했습니다. 이 수치는 <strong class="project-emphasis">소규모 합성 데이터</strong>에서의 결과이며, 실제 업무 문서나 다른 검색 방식과의 비교는 이 평가에 포함하지 않았습니다.</p><h3>문서 관리 프로젝트 수상</h3><p>앞서 개발한 Django 문서 관리 프로젝트로 교내 AI 경진대회에서 대상을 받았습니다. 같은 프로젝트를 충남권 프레젠테이션 대회에서 발표해 최우수상을 받았습니다.</p><p class="award-ref"><a href="#ai-award">AI 경진대회 대상 →</a></p><p class="award-ref"><a href="#presentation-award">충남권 프레젠테이션 대회 최우수상 →</a></p><a class="button" href="https://github.com/SiYeon0405/new_bees">new_bees GitHub ↗</a> <a class="button" href="https://github.com/SiYeon0405/bees">이전 버전 Docverse ↗</a></div></details>
 
+<details class="card" data-category="featured dev" id="paper-figure-reader"><summary><span class="type">컴퓨터비전 기말 프로젝트 · 로컬 멀티모달 AI</span><span class="title">Paper Figure Reader | 논문 그림·표 해설</span><span class="desc">논문 PDF에서 그림이나 표를 드래그하면 한국어 해설을 보여주고, 카드에서 원본 위치로 돌아갈 수 있습니다.</span><span class="metric">FastAPI · PyMuPDF · LM Studio · Qwen3-VL</span><span class="toggle" aria-hidden="true"><span class="expand-label">상세 보기</span><span class="collapse-label">접기</span></span></summary>
+<div class="content">
+<dl class="project-highlights" aria-label="프로젝트 핵심 요약"><div><dt>맡은 일</dt><dd>PDF 선택 영역 렌더링, 로컬 비전 모델 연동, 해설 카드와 PDF 강조 표시 구현</dd></div><div><dt>시연 사례</dt><dd>ResNet 논문의 Figure 5에서 기본 블록과 병목 블록의 연산 순서와 shortcut 비교</dd></div></dl>
+<h3>선택 영역 분석과 원본 확인</h3>
+<ol class="project-flow" aria-label="Paper Figure Reader 분석 흐름"><li>PDF에서 영역 선택</li><li>PyMuPDF로 이미지 렌더링</li><li>로컬 Qwen3-VL로 영역 분석</li><li>해설 카드와 PDF 위치 연결</li></ol>
+<p>FastAPI에서 사용자가 지정한 PDF 영역을 받아 이미지로 변환한 뒤, LM Studio에서 실행 중인 Qwen3-VL에 전달합니다. 비교 그림은 패널별로 설명을 생성하고, 해설 카드의 패널 이름을 누르면 PDF에서 해당 위치를 강조합니다.</p>
+<h3>Figure 5 시연</h3><p>왼쪽 기본 블록의 <strong>3×3 → 3×3</strong> 경로와 오른쪽 병목 블록의 <strong>1×1 → 3×3 → 1×1</strong> 경로를 비교하고, 각 블록의 shortcut이 합산되는 위치를 원본에서 확인할 수 있습니다.</p>
+<a class="button" href="https://github.com/SiYeon0405/paper-figure-reader">Paper Figure Reader GitHub ↗</a> <a class="button" href="https://github.com/SiYeon0405/paper-figure-reader#figure-5-시연">Figure 5 시연 방법 ↗</a></div></details>
+
 <details class="card" data-category="featured dev" id="odm"><summary><span class="type">개인 프로젝트 · 풀스택 개발</span><span class="title">ODM | 온라인 독서 모임</span><span class="desc">도서 탐색부터 모임 모집·참여와 독서 기록까지, 서비스 기획과 DB·서버·화면을 직접 개발했습니다.</span><span class="metric">React · TypeScript · REST API · AI API</span><span class="toggle" aria-hidden="true"><span class="expand-label">상세 보기</span><span class="collapse-label">접기</span></span></summary>
 <div class="content">
 <dl class="project-highlights" aria-label="프로젝트 핵심 요약"><div><dt>맡은 일</dt><dd>서비스 기획부터 DB 설계, 백엔드 API, 프런트엔드까지 직접 개발</dd></div><div><dt>결과·검증</dt><dd><strong class="project-number">생성형 AI 기능 2가지</strong> · 도서 요약과 모집글 초안</dd></div></dl>
